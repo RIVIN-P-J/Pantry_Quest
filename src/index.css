@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pq-bg: #fffdf7;
+  --pq-surface: #ffffff;
+  --pq-surface-muted: #faf6ee;
+  --pq-accent: #2e7d32;
+  --pq-accent-soft: #eef8f0;
+  --pq-warm: #f57c20;
+  --pq-warm-soft: #fff5eb;
+  --pq-text: #1e293b;
+  --pq-text-muted: #52606d;
+  --pq-border: #e5dfd1;
+}
+
+[data-theme='citrus-sunrise'] {
+  --pq-bg: #fffaf2;
+  --pq-surface: #ffffff;
+  --pq-surface-muted: #fff1dc;
+  --pq-accent: #e66a12;
+  --pq-accent-soft: #ffedd5;
+  --pq-warm: #16a34a;
+  --pq-warm-soft: #dcfce7;
+  --pq-border: #f5dec0;
+}
+
+[data-theme='berry-blossom'] {
+  --pq-bg: #fff9fb;
+  --pq-surface: #ffffff;
+  --pq-surface-muted: #fceef5;
+  --pq-accent: #b83280;
+  --pq-accent-soft: #fdf2f8;
+  --pq-warm: #f57c20;
+  --pq-warm-soft: #fff5eb;
+  --pq-border: #f3d5e5;
+}
+
+[data-theme='midnight-kitchen'] {
+  --pq-bg: #0f1c18;
+  --pq-surface: #172a24;
+  --pq-surface-muted: #1f362f;
+  --pq-accent: #4ade80;
+  --pq-accent-soft: #1d3b2d;
+  --pq-warm: #fb923c;
+  --pq-warm-soft: #3a271a;
+  --pq-text: #f1f5f9;
+  --pq-text-muted: #cbd5e1;
+  --pq-border: #2a473e;
+}
+
+html,
+body {
+  background-color: var(--pq-bg);
+  color: var(--pq-text);
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pq-card {
+  background-color: var(--pq-surface);
+  border: 1px solid var(--pq-border);
+  border-radius: 1.35rem;
+  box-shadow: 0 4px 20px rgba(35, 48, 36, 0.06);
+}
+
+.pq-muted {
+  background-color: var(--pq-surface-muted);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile nav */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* CSS 3D Fridge helpers & reduced motion accessibility */
+.pq-3d-stage {
+  perspective: 1150px;
+  touch-action: none;
+  user-select: none;
+}
+
+.pq-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.pq-door-transition {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pq-drawer-transition {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pq-tile-3d {
+  transform: translateZ(14px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease;
+}
+
+.pq-tile-3d:hover,
+.pq-tile-3d:focus-visible {
+  transform: translateZ(30px) scale(1.07);
+}
+
+/* Tactile 3D game buttons & cards */
+.pq-btn-3d {
+  border-bottom-width: 3px;
+  transition: transform 0.14s ease, border-bottom-width 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+}
+
+.pq-btn-3d:hover {
+  transform: translateY(-1px);
+}
+
+.pq-btn-3d:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+.pq-card-game {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.pq-card-game:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(35, 96, 39, 0.12);
+}
+
+@keyframes xpFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58px) scale(0.95);
+  }
+}
+
+.animate-xp-float {
+  animation: xpFloatUp 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes frostPulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.animate-frost {
+  animation: frostPulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-door-transition,
+  .pq-drawer-transition,
+  .pq-tile-3d,
+  .pq-btn-3d,
+  .pq-card-game,
+  .pq-reduced-motion-none,
+  .animate-float,
+  .animate-xp-float,
+  .animate-frost {
+    transition: none !important;
+    animation: none !important;
+  }
+}
